@@ -41,6 +41,18 @@ Claude picks the right skill by itself. It will open Ancestry in your Chrome, so
 ### Getting a download of your tree (for the GEDCOM toolkit)
 On Ancestry: **Trees** → your tree → the **⋯ (More)** button → **Tree Settings** → **Export tree** → wait → **Download your GEDCOM file**. You'll get a `.zip` file in your Downloads folder. Give it to Claude as it is; there's no need to unzip it.
 
+### What you'll see while Claude works
+When Claude searches Ancestry, it opens a single Chrome tab on Ancestry's search page, and then the page mostly sits still. **That doesn't mean nothing is happening.**
+
+Behind that tab, Claude is sending searches and record lookups straight to Ancestry, using the tab only so they run as you (signed in). It's like typing commands into the browser's developer console. It reads the results as text and never needs to show each page on screen. A search that would take a dozen page loads by clicking happens quietly in the background, about one request every 3 seconds so Ancestry doesn't block it.
+
+Why it works this way:
+- **Much cheaper.** A few lines of results cost Claude far less than reading a whole web page or a screenshot of it. You get more research for the same usage.
+- **Faster and steadier.** No waiting for pages to draw, no pop-ups or adverts getting in the way, and no clicking in the wrong place.
+- **Reading only.** The quiet approach is for searching and reading records. When Claude adds people or attaches records to your tree, it uses the tree pages themselves, so you'll see those changes happen.
+
+If a search is taking a while, Claude is usually working through a long list in the background. Long searches can take a minute or two.
+
 ### Tips for a smooth session
 - **Tell Claude your rules** at the start of a conversation (or in a project's instructions). For example: "Ask me before adding anyone to the tree", "Never delete anything", or "Give me the Ancestry link for anything you want me to check".
 - **Password managers** (1Password, LastPass, Bitwarden) can pop up over Ancestry's forms and stall Claude. Turn off autofill for ancestry.co.uk, or keep a separate Chrome profile for family history.

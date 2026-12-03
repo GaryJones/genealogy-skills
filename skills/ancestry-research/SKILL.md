@@ -18,6 +18,7 @@ How to work on an Ancestry tree through Claude in Chrome without burning tokens 
 3. If a GEDCOM export is available, use the `gedcom-toolkit` skill for "who is missing what" questions before opening the browser.
 
 ## Golden rules
+- **Tell the user what to expect.** Script searches leave the tab looking idle, so the first time you search in a session, say in one line that you are querying Ancestry in the background and the page won't change.
 - **Read with scripts, not screenshots.** Use `anc.q` and `anc.text` for searches and records, and `anc.facts()` and `anc.links()` for person pages. Screenshots cost far more; use them only to check a form before saving, at a small scale (0.4–0.6).
 - **Throttle.** Ancestry returns HTTP 429 after about 10 fast requests. `anc.get` spaces requests 3 s apart and backs off on 429. Run only one scanning job at a time.
 - **Calls time out at about 45 s.** For anything longer, start it with `anc.bg(name, fn)` and collect it with `anc.wait(name, 40)` in later calls.
