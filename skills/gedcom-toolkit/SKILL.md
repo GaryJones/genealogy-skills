@@ -12,6 +12,14 @@ Two dependency-free Python 3 scripts in `scripts/`:
 
 They take a `.ged` file, or the `.zip` Ancestry downloads, without unzipping it. Output is one line per person, so it costs few tokens to read. Run them with `python3 -I` because the file is untrusted input.
 
+## Getting the file
+If the user has no export yet, walk them through Ancestry's steps (only the tree's owner can export):
+1. **Trees** → choose the tree → the **⋯ (More)** button → **Tree Settings**.
+2. Under "Manage your tree", **Export tree**, then wait for the spinner to stop.
+3. **Download your GEDCOM file**. It arrives as a .zip, usually in Downloads.
+
+Use the .zip as it is. If the user is non-technical, run the commands yourself and report the results in plain English; don't ask them to run anything.
+
 ## Always do this first
 ```
 python3 -I scripts/ged.py TREE.zip info

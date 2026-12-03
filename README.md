@@ -1,46 +1,67 @@
 # UK genealogy skills for Claude
 
-Three skills that make Claude faster and cheaper at family history research, especially on Ancestry.com with UK records. They came out of months of real research on an Ancestry tree with Claude in Chrome, and they hold the techniques and pitfalls that otherwise get rediscovered (and paid for in tokens) every session.
+Helpers that make Claude better, faster and cheaper at family history research, especially with an Ancestry.com tree and UK records. You don't need to be technical to use them: install once, then just talk to Claude about your family.
 
-| Skill | What it gives Claude |
+## What's inside
+| Skill | What it does for you |
 |---|---|
-| **ancestry-research** | How to work an Ancestry tree through Claude in Chrome. It has paste-in JavaScript helpers for throttled searches, reading records without screenshots, a background merge queue for attaching records, adding relatives and editing facts. It also covers the search URL syntax, the main UK collection ids, and the traps (password managers, rate limits, merge boxes that overwrite good data). |
-| **gedcom-toolkit** | Dependency-free Python scripts that read a GEDCOM file, or Ancestry's .zip export directly. They give descendant and ancestor lists, and audits: no death, wrongly Living, unsourced facts, missing descriptions, unknown sex, duplicates. They also map each fact to the Ancestry record it cites (from Ancestry's `_APID` tags). |
-| **uk-record-sources** | A checked reference to England and Wales, Scottish, Irish and New Zealand sources: GRO, FreeBMD, censuses, the 1939 Register, probate, parish registers, military records and newspapers. It covers what each one covers, the rolling date limits, and how to weigh evidence. |
+| **Ancestry research** | Lets Claude work in your Ancestry tree through your Chrome browser. It can search records, read them, attach them to people, add relatives and fill in facts, without the slow trial and error. |
+| **GEDCOM toolkit** | Lets Claude read a download of your whole tree in seconds. It can answer "who's missing a death date?", "list all of Mary's descendants" or "which people have no sources?" |
+| **UK record sources** | A guide to which records exist, what years they cover and where to find them: the GRO, FreeBMD, censuses, the 1939 Register, wills, parish registers, military records, Scotland, Ireland and New Zealand. |
 
-## Install
+---
 
-### Claude Code (plugin)
+## Getting started in the Claude desktop app (no coding needed)
+
+### What you need
+- The **Claude desktop app** (Mac or Windows) on a paid plan (Pro, Max, Team or Enterprise). Plugins work in **Cowork**, the desktop app's mode for longer tasks, not in ordinary chats.
+- **Google Chrome** with the **Claude in Chrome** extension, signed in with the same Claude account. This lets Claude use Ancestry for you.
+- An **Ancestry** subscription, signed in within Chrome.
+
+### Step 1: install the plugin (about a minute)
+1. Open the Claude desktop app.
+2. In the left sidebar, click **Customize**, then **Plugins**.
+3. Click **Add marketplace** (it may sit under an **Add** button), choose to add from a repository, and paste:
+   ```
+   GaryJones/genealogy-skills
+   ```
+4. Find **uk-genealogy** in the list and click **Install**.
+
+That's it. When a new version comes out, click **Update** on the marketplace.
+
+### Step 2: try it
+Start a Cowork task and ask in plain English. For example:
+
+- "Using my Ancestry tree, find out who my great-grandmother Annie Smith (born about 1890, St Albans) married, and add her husband and children."
+- "Here's my tree download. Which of my direct ancestors have no death recorded?"
+- "Where would I find my grandfather's mother's maiden name? He was born in 1925 in Leeds."
+
+Claude picks the right skill by itself. It will open Ancestry in your Chrome, so keep Chrome open and signed in.
+
+### Getting a download of your tree (for the GEDCOM toolkit)
+On Ancestry: **Trees** → your tree → the **⋯ (More)** button → **Tree Settings** → **Export tree** → wait → **Download your GEDCOM file**. You'll get a `.zip` file in your Downloads folder. Give it to Claude as it is; there's no need to unzip it.
+
+### Tips for a smooth session
+- **Tell Claude your rules** at the start of a task (or in a Cowork project's instructions). For example: "Ask me before adding anyone to the tree", "Never delete anything", or "Give me the Ancestry link for anything you want me to check".
+- **Password managers** (1Password, LastPass, Bitwarden) can pop up over Ancestry's forms and stall Claude. Turn off autofill for ancestry.co.uk, or keep a separate Chrome profile for family history.
+- **Don't resize the Chrome window** while Claude is working in it.
+- **Claude never types your passwords** or buys anything. If a site asks you to sign in, Claude will ask you to do it.
+
+### Prefer not to use plugins?
+Download the three `.zip` files from the [`dist`](dist) folder (click a file, then the download button). In the Claude app, go to **Settings → Capabilities → Skills**, add a skill by uploading one of the zips, and switch it on. Do this for each of the three. Skills added this way also work in ordinary chats.
+
+---
+
+## For Claude Code users
 ```
 /plugin marketplace add GaryJones/genealogy-skills
 /plugin install uk-genealogy@genealogy-skills
 ```
-Or from a shell:
-```
-claude plugin marketplace add GaryJones/genealogy-skills
-claude plugin install uk-genealogy@genealogy-skills
-```
-
-### Claude apps (claude.ai, desktop)
-Download a skill's zip from the [`dist/`](dist) folder. In Claude, open **Settings → Capabilities → Skills**, upload the zip, and switch the skill on. Repeat for each skill you want.
-
-## Using them
-You don't need to name a skill; Claude picks it up when the task fits. Some examples:
-
-- "Trace the descendants of Mary Smith (b. 1890) to the present day." Claude uses `ancestry-research` and `uk-record-sources`.
-- "Here's my latest GEDCOM export: who in my direct line has no death recorded?" Claude uses `gedcom-toolkit`.
-- "Which record would tell me Annie's mother's maiden name?" Claude uses `uk-record-sources`.
-
-The Ancestry skill assumes:
-- **Claude in Chrome**, with you signed in to Ancestry. Claude never types your passwords.
-- **ancestry.co.uk.** The same techniques work on ancestry.com.
-- **Your own rules come first.** Add them to your project or CLAUDE.md, for example "ask before linking anyone" or "never delete".
-
-**Tip:** turn your password manager's autofill off for ancestry.co.uk, or use a separate Chrome profile for research. Inline autofill menus are the most common reason a browser session stalls.
 
 ## Notes
-- Ancestry changes its pages from time to time. If a helper stops working, the SKILL.md explains what it does, so Claude can adapt it.
-- Rolling limits (GRO, Irish and NZ indexes) and prices were checked in December 2026.
+- Built on ancestry.co.uk; ancestry.com works the same way.
+- Ancestry changes its website from time to time. If something stops working, Claude can usually adapt, because each skill explains what its helpers do.
+- Record date limits and prices were checked in December 2026.
 - The examples use made-up people.
 
 ## Licence
