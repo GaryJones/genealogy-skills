@@ -27,7 +27,7 @@ How to work on an Ancestry tree through Claude in Chrome without burning tokens 
 
 ## Searching (search tab)
 ```js
-await anc.q('8753', 'name=Lilian_Hartwell&name_x=_1&spouse=_Palmer&spouse_x=_1')
+await anc.q('8753', 'name=Edith_Hartwell&name_x=_1&spouse=_Palmer&spouse_x=_1')
 // -> ["Edith M Hartwell|Oct 1927| Hackney|London|William R Palmer #60000001"]
 ```
 - The query syntax is in `references/search-syntax.md`; collection ids are in `references/collections.md`.
