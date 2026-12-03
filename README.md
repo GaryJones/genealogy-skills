@@ -51,6 +51,16 @@ Why it works this way:
 - **Faster and steadier.** No waiting for pages to draw, no pop-ups or adverts getting in the way, and no clicking in the wrong place.
 - **Reading only.** The quiet approach is for searching and reading records. When Claude adds people or attaches records to your tree, it uses the tree pages themselves, so you'll see those changes happen.
 
+**How much difference does it make?** A real example: finding someone's mother and stepfather from her birth record, meaning her birth entry, her parents' marriage, her mother's birth and her mother's second marriage. That took about 20–25 lookups. Rough figures (estimates, not exact measurements):
+
+| | Background searching (this skill) | Loading each page |
+|---|---|---|
+| Steps Claude takes | 3–4 | about 40–60 |
+| Time | 2–3 minutes | about 10–15 minutes |
+| Usage (tokens) | about 5,000 | about 60,000–120,000 |
+
+That's roughly 15–20 times less usage and 4–5 times quicker. The gap grows with bigger jobs: a sweep like "every Smith birth in Hampshire, 1970–85, whose mother was a Jones" is one step this way but dozens of page loads the other way.
+
 If a search is taking a while, Claude is usually working through a long list in the background. Long searches can take a minute or two.
 
 ### Tips for a smooth session
