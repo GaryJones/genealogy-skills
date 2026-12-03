@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.ged
+*.zip
+!dist/*.zip
+.DS_Store

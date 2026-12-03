@@ -1,0 +1,14 @@
+{
+  "name": "genealogy-skills",
+  "description": "Skills for UK family history research with Claude: Ancestry.com, GEDCOM files and UK record sources.",
+  "owner": {
+    "name": "Gary Jones"
+  },
+  "plugins": [
+    {
+      "name": "uk-genealogy",
+      "source": "./",
+      "description": "Ancestry research, GEDCOM toolkit and UK record sources skills."
+    }
+  ]
+}

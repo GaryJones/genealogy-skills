@@ -1,0 +1,8 @@
+{
+  "name": "uk-genealogy",
+  "version": "1.0.0",
+  "description": "Skills for researching UK family history with Claude: working an Ancestry.com tree through Claude in Chrome, reading GEDCOM exports cheaply, and choosing the right UK and Irish record sources.",
+  "author": { "name": "Gary Jones" },
+  "license": "MIT",
+  "keywords": ["genealogy", "family history", "ancestry", "gedcom", "uk", "records"]
+}
