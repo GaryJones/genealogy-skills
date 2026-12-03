@@ -1,6 +1,6 @@
 ---
 name: gedcom-toolkit
-description: Read and report on a GEDCOM family tree file, especially an Ancestry export (Ancestry.co.uk or Ancestry.com) (.ged or the .zip Ancestry downloads). Use for descendant or ancestor lists, finding people, audits (no death, wrongly Living, unsourced, missing descriptions, unknown sex, duplicates) and mapping facts to the Ancestry records they cite.
+description: Read and report on a GEDCOM family tree file, especially an export from Ancestry.co.uk or Ancestry.com (a .ged file, or the .zip Ancestry downloads). Use for descendant or ancestor lists, finding people, audits (no death, wrongly Living, unsourced, missing descriptions, unknown sex, duplicates) and mapping facts to the Ancestry records they cite.
 ---
 
 # GEDCOM toolkit
