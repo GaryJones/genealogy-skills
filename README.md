@@ -5,7 +5,7 @@ Helpers that make Claude better, faster and cheaper at family history research, 
 ## What's inside
 | Skill | What it does for you |
 |---|---|
-| **Ancestry research** | Lets Claude work in your Ancestry tree through your Chrome browser. It can search records, read them, attach them to people, add relatives and fill in facts, without the slow trial and error. |
+| **Ancestry research** | Lets Claude work in your Ancestry tree through your Chrome browser. It can search records, read them, attach them to people, add relatives and fill in facts, and help you work through your DNA matches, without the slow trial and error. |
 | **GEDCOM toolkit** | Lets Claude read a download of your whole tree in seconds. It can answer "who's missing a death date?", "list all of Mary's descendants" or "which people have no sources?" |
 | **UK record sources** | A guide to which records exist, what years they cover and where to find them: the GRO, FreeBMD, censuses, the 1939 Register, wills, parish registers, military records, Scotland, Ireland and New Zealand. |
 

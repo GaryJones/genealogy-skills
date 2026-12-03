@@ -1,6 +1,6 @@
 ---
 name: ancestry-research
-description: Research and edit an Ancestry family tree (Ancestry.co.uk or Ancestry.com) through the browser (Claude in Chrome) cheaply and safely. Use before any Ancestry work, such as searching collections, reading records, attaching records to people, adding relatives or editing facts, and when tracing a family's descendants with UK records.
+description: Research and edit an Ancestry family tree (Ancestry.co.uk or Ancestry.com) through the browser (Claude in Chrome) cheaply and safely. Use before any Ancestry work, such as searching collections, reading records, attaching records to people, adding relatives or editing facts, triaging or placing DNA matches, and when tracing a family's descendants with UK records.
 ---
 
 # Ancestry research
@@ -89,6 +89,51 @@ Sometimes "Add family" opens a centred dialog instead of the side panel. The ids
 
 ## Physical clicks
 Screenshots report a coordinate frame (e.g. 1568×755) smaller than the CSS viewport. `tree.js` converts positions using `anc.frameW`, which defaults to 1568; set it to the frame width the screenshot tool reports. Measure again after any window resize.
+
+## DNA matches (work tab)
+Match pages are client-rendered: navigate, wait about 6 s, then read `main.innerText` by script. A `fetch` of a match page returns an empty shell.
+- **Read only by default.** Don't message matches, edit their notes, or connect them to people in the tree unless the user asks. Connect a match only to the person they match as, never to their ancestors. On someone else's kit, never contact matches at all.
+- **URLs** (`<kit>` is the tester's sample id, `<m>` the match's):
+  - Compare page: `/dna/matches/<kit>/compare/<m>`. Shared matches: `/dna/matches/<kit>/compare/<m>/shared-matches` (not `/sharedmatches`).
+  - Find a match by name: `/dna/matches/<kit>/list?searchName=<name>&name=<name>&currentPage=1`, then read `a[href*="/compare/"]` for the id.
+  - A group's members: `/dna/matches/<kit>/list?groupIds=%5B<groupId>%5D&currentPage=1`. Find the group id once by ticking the group under Filter and reading the URL.
+- **One match in one call** (relationship, side, cM, common ancestors, tree ids, tree size):
+```js
+const t=document.querySelector('main').innerText.replace(/\s+/g,' ');
+const trees=[...new Set([...document.querySelectorAll('a')].map(a=>(a.href.match(/family-tree\/tree\/(\d+)/)||[])[1]).filter(Boolean))];
+[(t.match(/You and[\s\S]{0,130}/)||[''])[0], (t.match(/Common Ancestors[\s\S]{0,250}/)||[''])[0], 'trees:'+trees, (t.match(/[\d,]+ (People|Person)/)||[''])[0]].join(' || ')
+```
+  Drop the user's own tree id from `trees`. "Parent 1's side" means the user's parents aren't assigned for that match.
+- **Shared matches** (name, cM, side) on the shared-matches page:
+```js
+const L=document.querySelector('main').innerText.split('\n'), out=[];
+for (let i=0;i<L.length;i++) if (/^\d[\d,]* cM \|/.test(L[i])) out.push(L[i-3]+' '+L[i].split('|')[0]+L[i-1].replace(' side',''));
+out.join('; ')
+```
+- **The match's tree:**
+  - For a small tree, the list view `/family-tree/tree/<id>/listofallpeople?rows=50` gives names, dates and places as page text.
+  - `/api/treesui-list/trees/<id>/persons?name=<x>` returns JSON but only a handful of people per query. Don't use it to list a whole tree. It is good for checking whether a surname is in the user's own tree.
+- **ThruLines path** behind a "common ancestors" hint:
+  1. Click the ancestor's link on the compare page.
+  2. Click "Expand collapsed … generations".
+  3. Read the text after "Relationship path".
+
+  It names every generation as the match's tree has them. These are hints only: verify each step with records.
+- **Adding a match to a group:** `find` refs on the hidden group panel go stale, and a click on Save while it is disabled does nothing. Click by aria-label in one script:
+```js
+const sl=ms=>new Promise(r=>setTimeout(r,ms)), btn=t=>[...document.querySelectorAll('button')].find(b=>(b.getAttribute('aria-label')||b.textContent).trim()===t);
+(btn('Add/edit group')||btn('Add to group')).click(); await sl(2000);
+const a=btn('Add to <Group name>');
+if (a&&!a.disabled) { a.click(); await sl(800); btn('Save group').click(); await sl(3000); 'added' } else { btn('Cancel')?.click(); 'already in' }
+```
+  The count shown in the panel lags. Check membership with the group list URL instead.
+- **Triage order:**
+  1. The match summary.
+  2. Shared matches: do they sit in a cluster that is already placed?
+  3. The match's tree: shared surnames and places.
+  4. ThruLines, if offered.
+
+  A single segment under about 15 cM, with no placed shared matches and no overlap, is rarely worth more work.
 
 ## Other sites
 - **GRO** (gro.gov.uk): full forenames, mothers' maiden names for births and ages at death. Login needed; never type the password for the user. See `uk-record-sources`.
