@@ -1,6 +1,6 @@
 ---
 name: ancestry-research
-description: Research and edit an Ancestry.com family tree through the browser (Claude in Chrome) cheaply and safely. Use before any Ancestry work, such as searching collections, reading records, attaching records to people, adding relatives or editing facts, and when tracing a family's descendants with UK records.
+description: Research and edit an Ancestry family tree (Ancestry.co.uk or Ancestry.com) through the browser (Claude in Chrome) cheaply and safely. Use before any Ancestry work, such as searching collections, reading records, attaching records to people, adding relatives or editing facts, and when tracing a family's descendants with UK records.
 ---
 
 # Ancestry research
